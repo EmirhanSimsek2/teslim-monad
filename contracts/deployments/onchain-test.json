@@ -1,0 +1,42 @@
+{
+  "contract": "0x6a8085e32bec718c0bc0639120d4a18aeb5addbc",
+  "startedAt": "2026-12-19T10:34:34.410Z",
+  "steps": [
+    {
+      "step": "createDelivery",
+      "deliveryId": 1,
+      "gasLimit": 162003,
+      "ms": 338,
+      "tx": "0x2a59b9f6ad6e3c965e342354d07e2fe9d655f5230d5bd71ba845d5b9db11dd13"
+    },
+    {
+      "step": "expiredProof",
+      "reverted": true,
+      "signedBlock": 89485965,
+      "execBlock": 89486019,
+      "delta": 54,
+      "reason": {
+        "name": "ExpiredProof",
+        "args": [
+          "54",
+          "12"
+        ]
+      },
+      "ms": 11152,
+      "tx": "0x3e57da0572afbd593bbce9b6aff4ccb6ce6278bdc1197b14e7b1b64a003f57b8"
+    },
+    {
+      "step": "liveConfirm",
+      "signedBlock": 89486019,
+      "execBlock": 89486021,
+      "delta": 2,
+      "sendToReceiptMs": 400,
+      "totalMs": 503,
+      "courierPaid": "0.001",
+      "tx": "0x0e83a3f2b1625a492eceb96d0faf69c215633366327047cc3f42f69a47eba6a5"
+    }
+  ],
+  "confirmGasEstimate": 88277,
+  "confirmGasLimit": 102000,
+  "finalStatus": "Confirmed"
+}

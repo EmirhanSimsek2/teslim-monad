@@ -1,0 +1,428 @@
+{
+  "startedAt": "2026-12-19T10:24:46.923Z",
+  "rpc": "https://testnet-rpc.monad.xyz",
+  "chainId": 10143,
+  "runs": [
+    {
+      "mode": "sync",
+      "tag": "latest",
+      "id": 1,
+      "ok": true,
+      "signedBlock": 89484075,
+      "execBlock": 89484076,
+      "blockDelta": 1,
+      "onchainDelta": 1,
+      "fetchBlockMs": 91.9,
+      "signMs": 3.5,
+      "sendToReceiptMs": 237.8,
+      "totalMs": 333.9,
+      "polls": null,
+      "gasUsed": 90000,
+      "tx": "0x21c5b5e0e24dccf86d6464d4b784d4d23b334562a456718a978e495d3a17e875",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "sync",
+      "tag": "latest",
+      "id": 2,
+      "ok": true,
+      "signedBlock": 89484077,
+      "execBlock": 89484080,
+      "blockDelta": 3,
+      "onchainDelta": 3,
+      "fetchBlockMs": 112.3,
+      "signMs": 1.3,
+      "sendToReceiptMs": 788.3,
+      "totalMs": 902.1,
+      "polls": null,
+      "gasUsed": 90000,
+      "tx": "0xb07b5888dcaf635068902c54a610311a7089bfa4695b37c42b64b1a9ea0379a4",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "sync",
+      "tag": "latest",
+      "id": 3,
+      "ok": true,
+      "signedBlock": 89484081,
+      "execBlock": 89484083,
+      "blockDelta": 2,
+      "onchainDelta": 2,
+      "fetchBlockMs": 117.6,
+      "signMs": 1.8,
+      "sendToReceiptMs": 379.5,
+      "totalMs": 499.1,
+      "polls": null,
+      "gasUsed": 90000,
+      "tx": "0xe9789842c279d820d2041bf4f328b69c8bd78b36cbafb3a8899048160815d162",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "sync",
+      "tag": "latest",
+      "id": 4,
+      "ok": true,
+      "signedBlock": 89484085,
+      "execBlock": 89484086,
+      "blockDelta": 1,
+      "onchainDelta": 1,
+      "fetchBlockMs": 101.5,
+      "signMs": 2.3,
+      "sendToReceiptMs": 385.5,
+      "totalMs": 489.4,
+      "polls": null,
+      "gasUsed": 90000,
+      "tx": "0xa846c1f204aeeefe11c57ed76cdc8f1e77993f94f1da1cad601c755ee9b2454c",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "sync",
+      "tag": "latest",
+      "id": 5,
+      "ok": true,
+      "signedBlock": 89484088,
+      "execBlock": 89484089,
+      "blockDelta": 1,
+      "onchainDelta": 1,
+      "fetchBlockMs": 88.8,
+      "signMs": 1.9,
+      "sendToReceiptMs": 399.1,
+      "totalMs": 489.9,
+      "polls": null,
+      "gasUsed": 90000,
+      "tx": "0x3fe4d7ba85a68b62807041536f96c53cb522e91fda2434a2832cffe00117a611",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "poll",
+      "tag": "latest",
+      "id": 6,
+      "ok": true,
+      "signedBlock": 89484091,
+      "execBlock": 89484092,
+      "blockDelta": 1,
+      "onchainDelta": 1,
+      "fetchBlockMs": 93.6,
+      "signMs": 2.3,
+      "sendToReceiptMs": 370,
+      "totalMs": 466.1,
+      "polls": 2,
+      "gasUsed": 90000,
+      "tx": "0x0cb1e0942a32b8cf664337b1eacad9c262b5b3be082fc54f4ed8dda3292515a2",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "poll",
+      "tag": "latest",
+      "id": 7,
+      "ok": true,
+      "signedBlock": 89484093,
+      "execBlock": 89484095,
+      "blockDelta": 2,
+      "onchainDelta": 2,
+      "fetchBlockMs": 100.3,
+      "signMs": 2.2,
+      "sendToReceiptMs": 400,
+      "totalMs": 502.6,
+      "polls": 2,
+      "gasUsed": 90000,
+      "tx": "0xfd88818c9e3c1577afce46ee108aab0d1168d8f8dccaa49a8c20a5410162334f",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "poll",
+      "tag": "latest",
+      "id": 8,
+      "ok": true,
+      "signedBlock": 89484096,
+      "execBlock": 89484098,
+      "blockDelta": 2,
+      "onchainDelta": 2,
+      "fetchBlockMs": 102,
+      "signMs": 2.1,
+      "sendToReceiptMs": 447.7,
+      "totalMs": 551.9,
+      "polls": 2,
+      "gasUsed": 90000,
+      "tx": "0x4140817f13cf188f8fec007d594ea95da2a54832c8b11b55cbd9c4fbfa6a4de6",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "poll",
+      "tag": "latest",
+      "id": 9,
+      "ok": true,
+      "signedBlock": 89484099,
+      "execBlock": 89484101,
+      "blockDelta": 2,
+      "onchainDelta": 2,
+      "fetchBlockMs": 108.5,
+      "signMs": 1.6,
+      "sendToReceiptMs": 419.4,
+      "totalMs": 529.6,
+      "polls": 2,
+      "gasUsed": 90000,
+      "tx": "0x168aca0b1ea3bd48d119b49ef03052704f4661c16519072f5f06ffe4078b17d9",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "poll",
+      "tag": "latest",
+      "id": 10,
+      "ok": true,
+      "signedBlock": 89484103,
+      "execBlock": 89484104,
+      "blockDelta": 1,
+      "onchainDelta": 1,
+      "fetchBlockMs": 103,
+      "signMs": 1.1,
+      "sendToReceiptMs": 462.9,
+      "totalMs": 567.1,
+      "polls": 1,
+      "gasUsed": 90000,
+      "tx": "0x99c82aadf05b479567ebfe59a348b7976e667fec074ca700649dbcc6796066f9",
+      "peekAtExec": null,
+      "rateLimitRetries": 1
+    },
+    {
+      "mode": "sync",
+      "tag": "finalized",
+      "id": 11,
+      "ok": true,
+      "signedBlock": 89484104,
+      "execBlock": 89484108,
+      "blockDelta": 4,
+      "onchainDelta": 4,
+      "fetchBlockMs": 116.9,
+      "signMs": 1.2,
+      "sendToReceiptMs": 575.6,
+      "totalMs": 693.8,
+      "polls": null,
+      "gasUsed": 90000,
+      "tx": "0x73e723bda50fc023931cf33b306c038402169dec540558e75777fcf7a0c46afc",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    },
+    {
+      "mode": "sync",
+      "tag": "finalized",
+      "id": 12,
+      "ok": true,
+      "signedBlock": 89484108,
+      "execBlock": 89484113,
+      "blockDelta": 5,
+      "onchainDelta": 5,
+      "fetchBlockMs": 96.4,
+      "signMs": 1.4,
+      "sendToReceiptMs": 876.6,
+      "totalMs": 974.4,
+      "polls": null,
+      "gasUsed": 90000,
+      "tx": "0x319f12fee4694bfef1ec1da23f0515ca981d729b9eda6d4bec50ade252ac53fe",
+      "peekAtExec": null,
+      "rateLimitRetries": 2
+    },
+    {
+      "mode": "sync",
+      "tag": "finalized",
+      "id": 13,
+      "ok": true,
+      "signedBlock": 89484112,
+      "execBlock": 89484116,
+      "blockDelta": 4,
+      "onchainDelta": 4,
+      "fetchBlockMs": 114.5,
+      "signMs": 2,
+      "sendToReceiptMs": 416.1,
+      "totalMs": 532.6,
+      "polls": null,
+      "gasUsed": 90000,
+      "tx": "0xbb33e4580756a2a976f0652058174d8143f7cc8f0c29f85d9181c74a09fbbfd2",
+      "peekAtExec": null,
+      "rateLimitRetries": 0
+    }
+  ],
+  "deployer": "0x03a484069753Eac6275b9D4fEA4FE93d9d13Fd8d",
+  "balanceBefore": "50",
+  "rpcRoundTripMs": {
+    "min": 96,
+    "median": 119.5,
+    "max": 1323.2,
+    "n": 5
+  },
+  "blockTimeFromHeadersMs": 305,
+  "blockTimeLiveMs": 314.7,
+  "headTags": {
+    "latest": 89484041,
+    "safe": 89484040,
+    "finalized": 89484039
+  },
+  "fees": {
+    "baseFeeGwei": "100",
+    "maxFeeGwei": "202",
+    "prioGwei": "2"
+  },
+  "contract": "0x7dc9c22f7f11da834099b3e510e6422a63d8c21c",
+  "deployTx": "0xf78ddaf7c37b298b264a75b920c63f6acd992470b45ba61647c8973bdd941066",
+  "deployMs": 330.4,
+  "blockhashProbes": [
+    {
+      "k": 0,
+      "block": 89484054,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": true,
+      "matchesRpc": false
+    },
+    {
+      "k": 1,
+      "block": 89484053,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": false,
+      "matchesRpc": true
+    },
+    {
+      "k": 2,
+      "block": 89484052,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": false,
+      "matchesRpc": true
+    },
+    {
+      "k": 5,
+      "block": 89484049,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": false,
+      "matchesRpc": true
+    },
+    {
+      "k": 10,
+      "block": 89484044,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": false,
+      "matchesRpc": true
+    },
+    {
+      "k": 50,
+      "block": 89484004,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": false,
+      "matchesRpc": true
+    },
+    {
+      "k": 100,
+      "block": 89483954,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": false,
+      "matchesRpc": true
+    },
+    {
+      "k": 255,
+      "block": 89483799,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": false,
+      "matchesRpc": true
+    },
+    {
+      "k": 256,
+      "block": 89483798,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": false,
+      "matchesRpc": true
+    },
+    {
+      "k": 257,
+      "block": 89483797,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": true,
+      "matchesRpc": false
+    },
+    {
+      "k": 300,
+      "block": 89483754,
+      "evmBlockNumber": 89484054,
+      "evmHashZero": true,
+      "matchesRpc": false
+    }
+  ],
+  "summary": {
+    "syncSupported": true,
+    "sync_latest": {
+      "okCount": 5,
+      "n": 5,
+      "sendToReceiptMs": {
+        "min": 237.8,
+        "median": 385.5,
+        "max": 788.3,
+        "n": 5
+      },
+      "totalMs": {
+        "min": 333.9,
+        "median": 489.9,
+        "max": 902.1,
+        "n": 5
+      },
+      "blockDelta": {
+        "min": 1,
+        "median": 1,
+        "max": 3,
+        "n": 5
+      }
+    },
+    "poll_latest": {
+      "okCount": 5,
+      "n": 5,
+      "sendToReceiptMs": {
+        "min": 370,
+        "median": 419.4,
+        "max": 462.9,
+        "n": 5
+      },
+      "totalMs": {
+        "min": 466.1,
+        "median": 529.6,
+        "max": 567.1,
+        "n": 5
+      },
+      "blockDelta": {
+        "min": 1,
+        "median": 2,
+        "max": 2,
+        "n": 5
+      }
+    },
+    "finalized": {
+      "okCount": 3,
+      "n": 3,
+      "sendToReceiptMs": {
+        "min": 416.1,
+        "median": 575.6,
+        "max": 876.6,
+        "n": 3
+      },
+      "totalMs": {
+        "min": 532.6,
+        "median": 693.8,
+        "max": 974.4,
+        "n": 3
+      },
+      "blockDelta": {
+        "min": 4,
+        "median": 4,
+        "max": 5,
+        "n": 3
+      }
+    }
+  },
+  "balanceAfter": "49.846799876",
+  "rateLimitHitsTotal": 17,
+  "finishedAt": "2026-12-19T10:25:17.625Z"
+}

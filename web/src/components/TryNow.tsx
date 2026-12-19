@@ -37,11 +37,14 @@ export default function TryNow({ live }: { live: ReturnType<typeof useLiveBlock>
     const start = performance.now();
     const tick = () => {
       const left = SCREENSHOT_DELAY_MS - (performance.now() - start);
-      setCountdown(Math.max(0, left));
-      if (left > 0) raf.current = requestAnimationFrame(tick);
+      if (left <= 0) return;
+      setCountdown(left);
+      raf.current = requestAnimationFrame(tick);
     };
     tick();
     await new Promise((r) => setTimeout(r, SCREENSHOT_DELAY_MS));
+    if (raf.current) cancelAnimationFrame(raf.current);
+    raf.current = null;
     setCountdown(null);
     try {
       setShotResult(await submitProof(snap));

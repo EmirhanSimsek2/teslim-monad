@@ -10,6 +10,8 @@ too old by the time it is used and is **rejected on-chain** with `ExpiredProof(b
 
 Built at Monad Blitz Kayseri v2 (Dec 19, 2026).
 
+**Live demo: https://teslim-monad.vercel.app** (Hemen Dene = single device; 2 Telefon = live camera mode)
+
 ## Deployed contract
 - `TeslimProof`: [`0x6a8085e32bec718c0bc0639120d4a18aeb5addbc`](https://testnet.monadscan.com/address/0x6a8085e32bec718c0bc0639120d4a18aeb5addbc)
 - Verified (Sourcify exact match): [MonadVision](https://testnet.monadvision.com/address/0x6a8085e32bec718c0bc0639120d4a18aeb5addbc)

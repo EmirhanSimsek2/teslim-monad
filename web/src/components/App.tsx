@@ -1,15 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { CONTRACT, DEFAULT_WINDOW, addressUrl, verifiedCodeUrl } from "@/lib/config";
+import { DEFAULT_WINDOW, verifiedCodeUrl, CONTRACT } from "@/lib/config";
+import { short } from "@/lib/proof";
 import { useLiveBlock } from "./hooks";
-import TryNow from "./TryNow";
 import CameraMode from "./CameraMode";
 
-type Tab = "try" | "camera";
-
 export default function App() {
-  const [tab, setTab] = useState<Tab>("try");
   const live = useLiveBlock();
 
   return (
@@ -28,30 +24,12 @@ export default function App() {
         </p>
       </header>
 
-      <nav className="mb-5 flex gap-2">
-        <button className={tab === "try" ? "seg seg-on" : "seg"} onClick={() => setTab("try")}>⚡ Hemen Dene · tek cihaz</button>
-        <button className={tab === "camera" ? "seg seg-on" : "seg"} onClick={() => setTab("camera")}>📷 2 Telefon · Canlı Kamera</button>
-      </nav>
+      <CameraMode live={live} />
 
-      {tab === "try" ? <TryNow live={live} /> : <CameraMode live={live} />}
-
-      <footer className="mt-10 space-y-3 border-t border-white/10 pt-5 text-xs leading-relaxed text-neutral-500">
-        <div className="flex flex-wrap gap-x-4 gap-y-1">
-          <span>TeslimProof kontratı:</span>
-          <a className="font-mono text-neutral-300 underline decoration-dotted underline-offset-4" href={addressUrl(CONTRACT)} target="_blank" rel="noreferrer">{CONTRACT} ↗ Monadscan</a>
-          <a className="text-neutral-300 underline decoration-dotted underline-offset-4" href={verifiedCodeUrl} target="_blank" rel="noreferrer">doğrulanmış kaynak kod (Sourcify / MonadVision) ↗</a>
-        </div>
-        <p>
-          <b className="text-neutral-300">Dürüst not · demo kapsamı:</b> Tüm işlemler gerçek Monad Testnet tx&apos;leridir. Cüzdan
-          sürtünmesini kaldırmak için depozitoyu ve kurye tx&apos;ini sunucudaki test cüzdanı gönderir (kurye adresi de bu cüzdandır,
-          ödeme ona döner). Teslimat kanıtını üreten imza ise yalnızca sizin tarayıcınızda üretilen geçici oturum anahtarından gelir;
-          sunucu bu anahtarı hiç görmez.
-        </p>
-        <p>
-          <b className="text-neutral-300">Sınır:</b> TESLİM, sonradan iletilen ekran görüntüsünü / kaydı durdurur. Canlı görüntülü
-          görüşmeyle QR&apos;ın gerçek zamanlı aktarılması ({DEFAULT_WINDOW} blok penceresi içinde kalırsa) tek başına engellenmez;
-          bu, ek konum/yakınlık sinyali gerektirir.
-        </p>
+      <footer className="mt-10 border-t border-white/10 pt-4 text-center text-xs text-neutral-500">
+        <a href={verifiedCodeUrl} target="_blank" rel="noreferrer" className="font-mono text-neutral-400 hover:text-white">
+          {short(CONTRACT, 4)} · MonadVision ✓
+        </a>
       </footer>
     </div>
   );

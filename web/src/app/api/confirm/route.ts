@@ -1,7 +1,7 @@
 import { encodeFunctionData, formatEther, type Address, type Hex } from "viem";
 import { ABI, CONTRACT } from "@/lib/config";
 import {
-  clientIp, CONFIRM_GAS, decodeLogs, ourDeliveries, publicClient, rateLimit, relayer, revertReason, sendContractTx,
+  clientIp, CONFIRM_GAS, confirmations, decodeLogs, ourDeliveries, publicClient, rateLimit, relayer, revertReason, sendContractTx,
 } from "@/lib/server/chain";
 
 /**
@@ -51,6 +51,7 @@ export async function POST(req: Request) {
     if (receipt.status === "0x1") {
       const ev = decodeLogs(receipt).find((e) => e.eventName === "DeliveryConfirmed");
       const a = ev?.args as { amount: bigint; blockDelta: bigint; courier: Address } | undefined;
+      if (a) confirmations.set(deliveryId, { tx: receipt.transactionHash, amount: formatEther(a.amount), courier: a.courier, signedBlock: blockNum, confirmedBlock: execBlock.toString(), blockDelta: Number(a.blockDelta) });
       return Response.json({
         ...base, status: "confirmed",
         blockDelta: a ? Number(a.blockDelta) : base.blockDelta,

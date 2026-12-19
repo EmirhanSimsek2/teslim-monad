@@ -3,12 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import type QrScannerType from "qr-scanner";
 import { decodeProof, encodeProof, short, type Proof } from "@/lib/proof";
-import { DEMO_AMOUNT_MON } from "@/lib/config";
+import { DEMO_AMOUNT_MON, txUrl } from "@/lib/config";
 import { submitProof, useBuyerSession, useLiveProof, type ConfirmResult, type useLiveBlock } from "./hooks";
 import { BlockTicker, LiveQR, ResultCard, TxLink, WindowPicker } from "./ui";
 import { DEFAULT_WINDOW } from "@/lib/config";
 
 type Role = "buyer" | "courier";
+type Confirmation = { tx: string; amount: string; courier: string; signedBlock: string; confirmedBlock: string; blockDelta: number };
+
+function MiniStat({ k, v }: { k: string; v: string }) {
+  return (
+    <div className="rounded-lg bg-black/30 px-2 py-1.5">
+      <div className="text-[10px] uppercase tracking-wider text-neutral-500">{k}</div>
+      <div className="text-white">{v}</div>
+    </div>
+  );
+}
 
 export default function CameraMode({ live }: { live: ReturnType<typeof useLiveBlock> }) {
   const [role, setRole] = useState<Role>("buyer");
@@ -28,22 +38,28 @@ function BuyerScreen({ live }: { live: ReturnType<typeof useLiveBlock> }) {
   const buyer = useBuyerSession("teslim:camera-buyer");
   const { proof } = useLiveProof(buyer.session, buyer.delivery?.deliveryId ?? null, block);
   const [status, setStatus] = useState<string>("Open");
+  const [conf, setConf] = useState<Confirmation | null>(null);
   const [win, setWin] = useState(DEFAULT_WINDOW);
 
   // Watch the delivery until the courier's scan confirms it on-chain.
   useEffect(() => {
     if (!buyer.delivery) return;
     setStatus("Open");
+    setConf(null);
     let stop = false;
     const id = buyer.delivery.deliveryId;
     (async () => {
+      // ~1.2 s on-chain status poll (server caches per delivery → 429-safe); stops once confirmed with details.
       while (!stop) {
-        try {
-          const j = await (await fetch(`/api/delivery?id=${id}`, { cache: "no-store" })).json();
-          if (j.status) setStatus(j.status);
-          if (j.status === "Confirmed") break;
-        } catch { /* keep polling */ }
-        await new Promise((r) => setTimeout(r, 1000));
+        if (!document.hidden) {
+          try {
+            const j = await (await fetch(`/api/delivery?id=${id}`, { cache: "no-store" })).json();
+            if (!stop && j.status) setStatus(j.status);
+            if (!stop && j.confirmation) setConf(j.confirmation);
+            if (j.status === "Confirmed" && j.confirmation) break;
+          } catch { /* keep polling */ }
+        }
+        await new Promise((r) => setTimeout(r, 1200));
       }
     })();
     return () => { stop = true; };
@@ -61,9 +77,31 @@ function BuyerScreen({ live }: { live: ReturnType<typeof useLiveBlock> }) {
           {buyer.createError && <p className="text-sm text-rose-400">{buyer.createError}</p>}
         </div>
       ) : status === "Confirmed" ? (
-        <div className="mt-6 space-y-3 text-center">
-          <div className="text-6xl">✅</div>
-          <div className="text-xl font-semibold text-emerald-300">Teslim edildi · ödeme kuryede</div>
+        <div className="mt-5 space-y-3">
+          <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5 text-center">
+            <div className="text-6xl">✅</div>
+            <div className="mt-2 text-2xl font-semibold text-emerald-300">Teslimat Onaylandı</div>
+            <div className="mt-1 text-sm text-neutral-300">
+              {conf ? `${conf.amount} MON kuryeye ödendi` : "Ödeme kuryeye serbest bırakıldı"}
+            </div>
+            {conf && (
+              <div className="mt-4 grid grid-cols-3 gap-2 text-left font-mono text-sm">
+                <MiniStat k="Δ blok" v={`${conf.blockDelta} / ${buyer.delivery.maxBlockWindow}`} />
+                <MiniStat k="kanıt yaşı" v={`≈${((conf.blockDelta * (blockTimeMs ?? 305)) / 1000).toFixed(1)} sn`} />
+                <MiniStat k="kurye" v={short(conf.courier, 3)} />
+              </div>
+            )}
+            {conf && (
+              <div className="mt-3 font-mono text-[11px] text-neutral-400">
+                imzalanan blok #{conf.signedBlock} → onay bloğu #{conf.confirmedBlock}
+              </div>
+            )}
+            {conf && (
+              <a href={txUrl(conf.tx)} target="_blank" rel="noreferrer" className="mt-2 inline-block font-mono text-xs text-[#a594ff] underline decoration-dotted underline-offset-4">
+                confirmDelivery tx {short(conf.tx, 5)} ↗
+              </a>
+            )}
+          </div>
           <button className="btn-ghost w-full" onClick={buyer.reset}>↻ Yeni teslimat</button>
         </div>
       ) : (

@@ -2,10 +2,12 @@ import { connection } from "next/server";
 import { encodeFunctionData, isAddress, parseEther, type Address } from "viem";
 import { ABI, CONTRACT, DEFAULT_WINDOW, DEMO_AMOUNT_MON } from "@/lib/config";
 import {
-  clientIp, CREATE_GAS, decodeLogs, ourDeliveries, publicClient, rateLimit, relayer, sendContractTx,
+  clientIp, CREATE_GAS, decodeLogs, findConfirmation, ourDeliveries, publicClient, rateLimit, relayer, sendContractTx,
 } from "@/lib/server/chain";
 
 const STATUS = ["None", "Open", "Confirmed", "Cancelled"] as const;
+// Per-delivery status cache: many polls from buyer phones share one RPC read per ~700 ms.
+const statusCache = new Map<string, { at: number; body: Record<string, unknown> }>();
 
 /**
  * Creates a REAL on-chain delivery for the demo. The server relayer deposits 0.01 MON as the buyer and is also
@@ -54,14 +56,23 @@ export async function GET(req: Request) {
   const id = new URL(req.url).searchParams.get("id");
   if (!id || !/^\d+$/.test(id)) return Response.json({ error: "id required" }, { status: 400 });
   if (!rateLimit(`status:${clientIp(req)}`, 120, 60_000)) return Response.json({ error: "rate limited" }, { status: 429 });
+  const cached = statusCache.get(id);
+  if (cached && (cached.body.status === "Confirmed" || Date.now() - cached.at < 700)) {
+    return Response.json(cached.body, { headers: { "cache-control": "no-store" } });
+  }
   try {
     const d = (await publicClient.readContract({ address: CONTRACT, abi: ABI, functionName: "getDelivery", args: [BigInt(id)] })) as {
       buyer: Address; courier: Address; sessionSigner: Address; amount: bigint; createdBlock: bigint; maxBlockWindow: number; status: number;
     };
-    return Response.json({
-      deliveryId: id, status: STATUS[d.status] ?? "None", courier: d.courier, sessionSigner: d.sessionSigner,
+    const status = STATUS[d.status] ?? "None";
+    const confirmation = status === "Confirmed" ? await findConfirmation(id, d.createdBlock).catch(() => null) : null;
+    const body = {
+      deliveryId: id, status, courier: d.courier, sessionSigner: d.sessionSigner,
       amount: d.amount.toString(), maxBlockWindow: Number(d.maxBlockWindow), createdBlock: Number(d.createdBlock),
-    }, { headers: { "cache-control": "no-store" } });
+      confirmation,
+    };
+    if (status !== "Confirmed" || confirmation) statusCache.set(id, { at: Date.now(), body });
+    return Response.json(body, { headers: { "cache-control": "no-store" } });
   } catch (e) {
     return Response.json({ error: (e as Error).message?.slice(0, 200) }, { status: 502 });
   }

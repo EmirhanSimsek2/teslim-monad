@@ -10,7 +10,7 @@ too old by the time it is used and is **rejected on-chain** with `ExpiredProof(b
 
 Built at Monad Blitz Kayseri v2 (Dec 19, 2026).
 
-**Live demo: https://teslim-monad.vercel.app** (Hemen Dene = single device; 2 Telefon = live camera mode)
+**Live demo: https://teslim-monad.vercel.app** — open it on two phones: one as **Alıcı · Canlı QR Ekranı** (buyer), one as **Kurye · Kamera QR Okuyucu** (courier).
 
 ## Deployed contract
 - `TeslimProof`: [`0x6a8085e32bec718c0bc0639120d4a18aeb5addbc`](https://testnet.monadscan.com/address/0x6a8085e32bec718c0bc0639120d4a18aeb5addbc)
@@ -26,7 +26,7 @@ Built at Monad Blitz Kayseri v2 (Dec 19, 2026).
 | Path | What |
 |---|---|
 | `contracts/` | `TeslimProof.sol`, deploy / on-chain test / Sourcify + Etherscan verify scripts (viem + solc, no Foundry) |
-| `web/` | Next.js 16 app: "Hemen Dene" single-device mode + 2-phone camera mode, API routes |
+| `web/` | Next.js 16 app: 2-phone live camera mode (buyer QR screen + courier scanner), API routes |
 | `spike/` | Latency + blockhash-consistency spike and raw results |
 
 ## Run locally
@@ -42,6 +42,8 @@ Camera scanning needs HTTPS on phones (deploy, or `next dev --experimental-https
 
 ## Web architecture
 - The buyer session key is generated and kept **only in the browser**; it signs each block (<2 ms, zero gas).
+- The buyer screen polls the delivery status every ~1.2 s (`GET /api/delivery?id=`, cached per delivery on the
+  server) and flips to a green confirmation with the payout summary as soon as the courier's scan lands on-chain.
 - `GET /api/block`: latest block cached server-side for ~250 ms and never moving backwards, so a room full of
   voters makes one RPC call per block (the public RPC returns HTTP 429 at ~10 req/s).
 - `POST /api/delivery`: real `createDelivery` (0.01 MON) via `eth_sendRawTransactionSync`.

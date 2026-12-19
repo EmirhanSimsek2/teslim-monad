@@ -4,6 +4,7 @@ import {
   decodeErrorResult,
   decodeEventLog,
   defineChain,
+  formatEther,
   http,
   type Hex,
 } from "viem";
@@ -199,3 +200,37 @@ export function clientIp(req: Request): string {
 
 // deliveries created by this instance (fast allow-list for /api/confirm)
 export const ourDeliveries = new Set<string>();
+
+// ---------- confirmation details (for the buyer's screen) ----------
+export type Confirmation = {
+  tx: Hex; amount: string; courier: string; signedBlock: string; confirmedBlock: string; blockDelta: number;
+};
+export const confirmations = new Map<string, Confirmation>();
+
+const confirmedEvent = (ABI as readonly { type: string; name?: string }[]).find(
+  (x) => x.type === "event" && x.name === "DeliveryConfirmed",
+);
+
+/** Finds the DeliveryConfirmed event: in-memory first (same instance relayed it), else recent logs, newest first. */
+export async function findConfirmation(deliveryId: string, createdBlock: bigint): Promise<Confirmation | null> {
+  const hit = confirmations.get(deliveryId);
+  if (hit) return hit;
+  if (!confirmedEvent) return null;
+  const head = BigInt(await rpc<Hex>("eth_blockNumber"));
+  const CHUNK = 100n;
+  for (let i = 0n, to = head; i < 10n && to >= createdBlock; i++, to -= CHUNK) {
+    const from = to - CHUNK + 1n > createdBlock ? to - CHUNK + 1n : createdBlock;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const logs = await primary.getLogs({ address: CONTRACT, event: confirmedEvent as any, args: { deliveryId: BigInt(deliveryId) }, fromBlock: from, toBlock: to });
+    const log = logs[0] as unknown as { transactionHash: Hex; args: { amount: bigint; courier: string; signedBlock: bigint; confirmedBlock: bigint; blockDelta: bigint } } | undefined;
+    if (log) {
+      const conf: Confirmation = {
+        tx: log.transactionHash, amount: formatEther(log.args.amount), courier: log.args.courier,
+        signedBlock: log.args.signedBlock.toString(), confirmedBlock: log.args.confirmedBlock.toString(), blockDelta: Number(log.args.blockDelta),
+      };
+      confirmations.set(deliveryId, conf);
+      return conf;
+    }
+  }
+  return null;
+}

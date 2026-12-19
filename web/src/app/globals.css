@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(131, 110, 249, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(52, 211, 153, 0.06), transparent 60%),
+    #07070b;
+  color: #e5e5e5;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-white/10 bg-white/[0.03] p-4 shadow-2xl shadow-black/40 backdrop-blur sm:p-5;
+  }
+  .pill {
+    @apply rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] uppercase tracking-[0.15em] text-neutral-300;
+  }
+  .seg {
+    @apply rounded-full border border-white/10 px-4 py-2 text-sm text-neutral-400 transition hover:text-white;
+  }
+  .seg-on {
+    @apply border-[#836EF9]/60 bg-[#836EF9]/15 text-white;
+  }
+  .btn-primary,
+  .btn-go,
+  .btn-warn,
+  .btn-ghost {
+    @apply rounded-2xl px-4 py-3.5 text-left text-[15px] font-semibold transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply bg-[#836EF9] text-white hover:bg-[#9583ff];
+  }
+  .btn-go {
+    @apply bg-emerald-400 text-black hover:bg-emerald-300;
+  }
+  .btn-warn {
+    @apply border border-amber-400/40 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20;
+  }
+  .btn-ghost {
+    @apply border border-white/10 text-center text-neutral-300 hover:bg-white/5;
+  }
+}
+
+.tick {
+  animation: tick 300ms ease-out;
+}
+@keyframes tick {
+  from {
+    color: #a594ff;
+    transform: translateY(-2px);
+  }
+  to {
+    color: #ffffff;
+    transform: none;
+  }
+}

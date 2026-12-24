@@ -56,3 +56,7 @@ Camera scanning needs HTTPS on phones (deploy, or `next dev --experimental-https
   browser-generated session key; the server never sees it.
 - Limit: TESLİM stops forwarded screenshots / recordings. A live video-call relay of the QR that stays inside the
   block window is not stopped by this mechanism alone (it would need a proximity signal).
+
+## License
+
+[MIT](LICENSE)
